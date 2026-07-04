@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "收件箱速记",
+  "behavior": "create",
+  "noteNameFormat": "{{title}}",
+  "noteContentFormat": "{{content}}",
+  "path": "00-收件箱",
+  "properties": [
+    { "name": "source", "value": "web", "type": "text" },
+    { "name": "clip_url", "value": "{{url}}", "type": "text" },
+    { "name": "clip_date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "text" },
+    { "name": "status", "value": "inbox", "type": "text" },
+    { "name": "type", "value": "速记", "type": "text" }
+  ],
+  "triggers": []
+}
