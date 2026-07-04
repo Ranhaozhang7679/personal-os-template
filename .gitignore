@@ -23,6 +23,7 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Node(若用 Quartz 等静态站点发布)
 node_modules/

@@ -23,7 +23,7 @@
 
 ```
 personal-os-template/
-├── _枢纽/              中枢:架构设计/演进计划/代码接入指南/Obsidian配置指南(已抽取);HOME/MOC/身份中枢/查询地图/仪表盘(待抽取)
+├── _枢纽/              中枢:架构设计/演进计划/代码接入指南/Obsidian配置指南(已抽取);HOME/MOC/身份中枢/查询地图/仪表盘(待用户自建)
 ├── 00-收件箱/          收件箱:未经处理的原始资料
 ├── 10-笔记/            永久笔记:原子化知识(Zettel)
 ├── 20-项目/            项目:入口笔记 + 代码地图 + 决策
@@ -33,7 +33,9 @@ personal-os-template/
 ├── 50-附件/            异构附件(docs/slides/sheets/diagrams/media)
 ├── 60-模板/            模板(已抽取 12 文件)
 ├── 90-归档/            归档
-├── .claude/            Claude 规则(CLAUDE.md + skills + commands,待抽取)
+├── .claude/            Claude 规则:CLAUDE.md + CLAUDE-project-template.md + skills/(8) + commands/(7)(已抽取)
+├── kb-ops/             脚本:kb_healthcheck/kb_inbox_convert/kb_ocr_media/kb_extract_media/kb_extract_keyframes/media_lib/kb-nightly + tests(已抽取)
+├── docs/               install.md 安装指南(已抽取)
 └── README.md           本文件
 ```
 
@@ -42,11 +44,12 @@ personal-os-template/
 - [x] **架构文档**(脱敏):架构设计 / 演进计划 / 代码接入指南 / Obsidian配置指南(2026-07-04 第一批)
 - [x] **模板集**:`60-模板/` 12 文件(2026-07-04 复制,示例值已脱敏)
 - [x] **五层方法论**:`30-领域/知识库工程/个人OS五层方法论.md`(2026-07-04 复制)
-- [ ] **CLAUDE.md 规则**(脱敏):去凭据/路径/公司名(第二批)
-- [ ] **Skills**:`/kb` `/kb-run` 等——去项目特定前缀,通用化(第二批)
-- [ ] **脚本**:`kb_healthcheck.py` 等——去硬编码路径(第二批)
-- [ ] **安装指南**:Obsidian 插件 / 代理 / Python / 夜间任务 / 静态站点发布(第二批)
-- [ ] **healthcheck 豁免配置**:敏感目录豁免模式(脱敏,第二批)
+- [x] **CLAUDE.md 规则**(脱敏):`.claude/CLAUDE.md` + `CLAUDE-project-template.md`(2026-07-04 第二批)
+- [x] **Skills**:`.claude/skills/` 8 个(arch-spec-html/pptx、agent-teams、device-debug-plan、ppt-workflow-skills 4 子)(2026-07-04 第二批)
+- [x] **Commands**:`.claude/commands/` 7 个(kb-run/kb-parallel-ingest/kb-extract-media/kb-find-media/kb-extract-keyframes/facana/agent-teams)(2026-07-04 第二批)
+- [x] **脚本**:`kb-ops/` 8 核心 + tests(2026-07-04 第二批,去硬编码路径,API key 改环境变量)
+- [x] **安装指南**:`docs/install.md`(2026-07-04 第二批,8 章节)
+- [x] **healthcheck 豁免配置**:随 `kb_healthcheck.py` `--exempt-config` 外部配置(2026-07-04 第二批)
 
 ## 三层分享
 
@@ -56,24 +59,27 @@ personal-os-template/
 | Tier 2 | 内部同事 | + 机器视觉/运控领域模式 | 内部 GitLab |
 | Tier 3 | 付费 | + 脱敏 worked example + 咨询支持 | 商业产品 |
 
-## 安装(待补完整指南)
+## 安装
 
+见 **`docs/install.md`**(8 章节:前置依赖 / 目录结构 / 环境变量 / 代理 / Obsidian 插件 / 夜间任务 / 静态站点发布 / 验证安装)。
+
+快速开始:
 1. 复制 scaffold 到目标位置,重命名为你的 vault
-2. 安装 Obsidian + 必装插件(Dataview/Templater/External File Embed and Link/OnlyOffice/Excalidraw/Obsidian Git)
-3. 配置 `.claude/` 规则(填你自己的 CLAUDE.md)
-4. 配置脚本目录(改路径;脚本待第二批抽取)
-5. (可选)配置夜间任务 + 静态站点发布
+2. 配置环境变量(`VAULT_ROOT` 必填,见 install.md §3)
+3. 安装 Obsidian + 必装插件(见 install.md §5)
+4. (可选)配置夜间任务 + 静态站点发布(见 install.md §6-7)
+5. 跑 `py kb_healthcheck.py --vault <vault-root>` 验证(见 install.md §8)
 
 ## 状态
 
-- 2026-07-04:仓库 scaffold + README + 抽取清单建。
-- 2026-07-04(第一批):目录骨架(10 目录)+ 60-模板/ 12 文件 + 个人OS五层方法论 + 4 架构文档脱敏。
-- 2026-07-04(审计):独立子 Agent 审计发现 11 处路径泄露 + 多处断链/过时标注,已修复(路径占位化、断链改纯文字、过时标注更新)+ 新增 `.gitignore`/`LICENSE`。**复验 Grep 敏感词 + 断链残留零匹配**。
-- **第二批待抽**:CLAUDE.md 脱敏 / Skills 通用化 / 脚本去硬编码 / 安装指南 / healthcheck 豁免配置。
+- 2026-07-04(第一批):目录骨架 + 60-模板 12 文件 + 个人OS五层方法论 + 4 架构文档脱敏 + .gitignore/LICENSE。
+- 2026-07-04(第一批审计):独立子 Agent 审计发现 11 处路径泄露 + 多处断链/过时标注,已修复。复验 Grep 零匹配。
+- 2026-07-04(第二批):CLAUDE.md(2)+ Skills(8)+ Commands(7)+ 脚本(8+tests)+ install.md + healthcheck 豁免。PM 子 Agent 拆 24 Issue + 4 Dev 并行 + Review 子 Agent 审查 P1 全修。**复验 Grep 敏感词零匹配**(公司/人名/客户/产品/项目号/凭据/IP/路径)。
 - 本仓库**不含个人内容**;个人实例在本地 vault(不分享)。
 
 ## 关联
 
+- 安装指南:`docs/install.md`
 - 方法论:`30-领域/知识库工程/个人OS五层方法论.md`
 - 架构规格:`_枢纽/架构设计.md`
 - 演进路线:`_枢纽/演进计划.md`
