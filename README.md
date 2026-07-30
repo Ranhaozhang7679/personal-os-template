@@ -36,6 +36,8 @@ personal-os-template/
 ├── .claude/            Claude 规则:CLAUDE.md + CLAUDE-project-template.md + skills/(8) + commands/(7)(已抽取)
 ├── kb-ops/             脚本:kb_healthcheck/kb_inbox_convert/kb_ocr_media/kb_extract_media/kb_extract_keyframes/media_lib/kb-nightly + tests(已抽取)
 ├── docs/               install.md 安装指南(已抽取)
+├── 联邦契约.md         团队多人接入基线(必须统一的 8 项 + 接入校验)
+├── publish边界公约.md   什么内容该分享给团队(必须/鼓励/绝不 三级)
 └── README.md           本文件
 ```
 
@@ -50,6 +52,7 @@ personal-os-template/
 - [x] **脚本**:`kb-ops/` 8 核心 + tests(2026-07-04 第二批,去硬编码路径,API key 改环境变量)
 - [x] **安装指南**:`docs/install.md`(2026-07-04 第二批,8 章节)
 - [x] **healthcheck 豁免配置**:随 `kb_healthcheck.py` `--exempt-config` 外部配置(2026-07-04 第二批)
+- [x] **联邦契约**:`联邦契约.md` + `publish边界公约.md` + SOP 模板增强(2026-07-30 第三批,支撑多人 OS 联邦协作)
 
 ## 三层分享
 
@@ -75,10 +78,12 @@ personal-os-template/
 - 2026-07-04(第一批):目录骨架 + 60-模板 12 文件 + 个人OS五层方法论 + 4 架构文档脱敏 + .gitignore/LICENSE。
 - 2026-07-04(第一批审计):独立子 Agent 审计发现 11 处路径泄露 + 多处断链/过时标注,已修复。复验 Grep 零匹配。
 - 2026-07-04(第二批):CLAUDE.md(2)+ Skills(8)+ Commands(7)+ 脚本(8+tests)+ install.md + healthcheck 豁免。PM 子 Agent 拆 24 Issue + 4 Dev 并行 + Review 子 Agent 审查 P1 全修。**复验 Grep 敏感词零匹配**(公司/人名/客户/产品/项目号/凭据/IP/路径)。
+- 2026-07-30(第三批):**联邦契约**(`联邦契约.md` + `publish边界公约.md`)+ SOP 模板增强(version/owner/lifecycle 字段)。支撑多人各自维护独立 OS 通过统一基线实现"可聚合、可引用、可追溯"的联邦协作。详见 PR。
 - 本仓库**不含个人内容**;个人实例在本地 vault(不分享)。
 
 ## 关联
 
+- **联邦协作(团队多人接入)**:`联邦契约.md` + `publish边界公约.md`
 - 安装指南:`docs/install.md`
 - 方法论:`30-领域/知识库工程/个人OS五层方法论.md`
 - 架构规格:`_枢纽/架构设计.md`
